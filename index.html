@@ -92,6 +92,7 @@
 
       .topbar-actions,
       .table-toolbar,
+      .quote-actions,
       .section-heading,
       .supplier-row,
       .price-cell {
@@ -103,6 +104,22 @@
         flex-wrap: wrap;
         justify-content: flex-end;
         gap: 10px;
+      }
+
+      .quote-actions {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+
+      .action-group {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 4px;
+        border: 1px solid rgba(220, 226, 221, 0.86);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.72);
       }
 
       .primary-button,
@@ -143,6 +160,49 @@
         background: var(--surface);
         border-color: var(--line);
         color: var(--ink);
+      }
+
+      .ghost-button.active {
+        color: var(--accent-strong);
+        background: var(--accent-soft);
+        border-color: rgba(23, 107, 85, 0.32);
+      }
+
+      .toggle-button {
+        min-width: 178px;
+        justify-content: flex-start;
+      }
+
+      .toggle-track {
+        position: relative;
+        width: 36px;
+        height: 20px;
+        flex: 0 0 36px;
+        border-radius: 999px;
+        background: #d7ddd8;
+        box-shadow: inset 0 0 0 1px rgba(102, 113, 107, 0.18);
+        transition: background 0.16s ease;
+      }
+
+      .toggle-track::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 14px;
+        height: 14px;
+        border-radius: 999px;
+        background: #ffffff;
+        box-shadow: 0 1px 3px rgba(30, 38, 34, 0.22);
+        transition: transform 0.16s ease;
+      }
+
+      .toggle-button.active .toggle-track {
+        background: var(--accent);
+      }
+
+      .toggle-button.active .toggle-track::after {
+        transform: translateX(16px);
       }
 
       .danger-button {
@@ -266,12 +326,36 @@
         gap: 14px;
         padding: 14px 16px;
         border-bottom: 1px solid var(--line);
+        background: linear-gradient(180deg, #ffffff 0%, #fbfcfb 100%);
       }
 
       .table-toolbar p {
         margin: 4px 0 0;
         color: var(--muted);
         font-size: 0.86rem;
+      }
+
+      .table-search {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--line);
+        background: #fbfcfb;
+      }
+
+      .table-search::before {
+        content: "Buscar";
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .table-search input {
+        max-width: 420px;
+        border-color: #cfd8d1;
+        background: #ffffff;
       }
 
       .table-wrap {
@@ -321,10 +405,25 @@
         background: #fbfcfb;
       }
 
+      th:first-child,
+      td:first-child {
+        box-shadow: 8px 0 16px rgba(30, 38, 34, 0.06);
+      }
+
+      th.item-column {
+        background: #203329;
+      }
+
       th.item-column,
       td.item-column {
         width: 230px;
         min-width: 230px;
+      }
+
+      th.quantity-column,
+      td.quantity-column {
+        width: 84px;
+        min-width: 84px;
       }
 
       th.supplier-column,
@@ -350,6 +449,11 @@
         gap: 6px;
       }
 
+      .quote-entry {
+        display: grid;
+        gap: 6px;
+      }
+
       .price-cell::before {
         content: "R$";
         color: var(--muted);
@@ -362,13 +466,47 @@
         text-align: right;
       }
 
+      .package-cell {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 6px;
+        align-items: center;
+      }
+
+      .package-cell span {
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 800;
+      }
+
+      .package-cell input {
+        min-height: 32px;
+        padding: 0 8px;
+        text-align: right;
+      }
+
+      td.quantity-column input {
+        text-align: right;
+      }
+
       td.best-price {
         background: var(--accent-soft);
         box-shadow: inset 0 -3px 0 var(--accent);
       }
 
       td.missing-price {
-        background: #fafafa;
+        background: #f7f9f7;
+      }
+
+      td.missing-price .price-cell::before {
+        display: none;
+      }
+
+      td.missing-price input {
+        color: var(--muted);
+        background: #fbfcfb;
+        border-style: dashed;
+        text-align: left;
       }
 
       .winner {
@@ -550,12 +688,37 @@
           flex-direction: column;
         }
 
+        .table-search {
+          padding: 10px;
+        }
+
+        .table-search input {
+          max-width: none;
+        }
+
         .topbar-actions {
           justify-content: flex-start;
         }
 
-        .topbar-actions > button {
+        .quote-actions {
+          justify-content: flex-start;
+        }
+
+        .topbar-actions,
+        .quote-actions {
+          width: 100%;
+        }
+
+        .action-group {
+          width: 100%;
+        }
+
+        .action-group > button {
           flex: 1 1 auto;
+        }
+
+        .toggle-button {
+          min-width: 0;
         }
 
         .summary-grid {
@@ -610,6 +773,8 @@
         td:first-child,
         th.item-column,
         td.item-column,
+        th.quantity-column,
+        td.quantity-column,
         th.supplier-column,
         td.supplier-column,
         th.result-column,
@@ -783,6 +948,10 @@
           break-inside: avoid;
         }
 
+        .report-section {
+          margin-bottom: 10px;
+        }
+
         .report-card h2 {
           font-size: 12px;
           margin: 0 0 6px;
@@ -885,10 +1054,23 @@
           font-weight: 800;
         }
 
+        .quote-sheet-table .sheet-quantity-head,
+        .quote-sheet-table .sheet-quantity {
+          width: 6%;
+          text-align: center;
+          font-weight: 800;
+        }
+
         .quote-sheet-table .sheet-price {
           text-align: center;
           font-size: 15px;
           min-height: 34px;
+        }
+
+        .quote-sheet-table .sheet-price span {
+          color: #4b5563;
+          font-size: 10px;
+          font-weight: 700;
         }
 
         .quote-sheet-table .sheet-best {
@@ -911,6 +1093,10 @@
 
         .report-table .item-col {
           width: 16%;
+        }
+
+        .report-table .quantity-col {
+          width: 6%;
         }
 
         .report-table .winner-col {
@@ -983,28 +1169,32 @@
           <h1>Comparador de Fornecedores</h1>
         </div>
         <div class="topbar-actions" aria-label="Ações do aplicativo">
-          <button class="ghost-button" id="dataButton" type="button" title="Exportar ou importar dados">
-            <span aria-hidden="true">&darr;</span>
-            <span>Exportar/Importar</span>
-          </button>
-          <button class="ghost-button" id="printOverviewButton" type="button" title="Salvar PDF geral">
-            <span aria-hidden="true">PDF</span>
-            <span>PDF geral</span>
-          </button>
-          <button class="ghost-button" id="printDetailedButton" type="button" title="Salvar PDF lista">
-            <span aria-hidden="true">PDF</span>
-            <span>PDF Lista</span>
-          </button>
-          <button class="danger-button" id="resetButton" type="button" title="Restaurar exemplo">
-            <span aria-hidden="true">&olarr;</span>
-            <span>Exemplo</span>
-          </button>
+          <div class="action-group" aria-label="Arquivos e relatórios">
+            <button class="ghost-button" id="dataButton" type="button" title="Exportar ou importar dados">
+              <span aria-hidden="true">&darr;</span>
+              <span>Exportar/Importar</span>
+            </button>
+            <button class="ghost-button" id="printOverviewButton" type="button" title="Salvar PDF geral">
+              <span aria-hidden="true">&darr;</span>
+              <span>PDF Geral</span>
+            </button>
+            <button class="ghost-button" id="printDetailedButton" type="button" title="Salvar PDF lista">
+              <span aria-hidden="true">&darr;</span>
+              <span>PDF Lista</span>
+            </button>
+          </div>
+          <div class="action-group" aria-label="Dados de exemplo">
+            <button class="danger-button" id="resetButton" type="button" title="Restaurar exemplo">
+              <span aria-hidden="true">&olarr;</span>
+              <span>Exemplo</span>
+            </button>
+          </div>
         </div>
       </header>
 
       <section class="summary-grid" aria-label="Resumo da cotação">
         <article class="metric">
-          <span class="metric-label">Total pelo menor preço</span>
+          <span class="metric-label">Total comparado</span>
           <strong id="bestTotal">R$ 0,00</strong>
         </article>
         <article class="metric">
@@ -1041,13 +1231,32 @@
               <h2>Itens e preços</h2>
               <p id="comparisonStatus">Menores valores destacados em verde.</p>
             </div>
-            <button class="primary-button" id="addItemButton" type="button">
-              <span aria-hidden="true">+</span>
-              <span>Item</span>
-            </button>
-            <button class="danger-button" id="clearQuoteButton" type="button">
-              <span>Remover cotação atual</span>
-            </button>
+            <div class="quote-actions">
+              <div class="action-group" aria-label="Organização da tabela">
+                <button class="ghost-button toggle-button" id="quantityModeButton" type="button" title="Ativar ou desativar quantidades por fornecedor">
+                  <span class="toggle-track" aria-hidden="true"></span>
+                  <span data-role="quantity-mode-label">Quantidades OFF</span>
+                </button>
+                <button class="ghost-button" id="sortItemsButton" type="button" title="Organizar itens em ordem alfabetica">
+                  <span aria-hidden="true">A-Z</span>
+                  <span>Ordenar</span>
+                </button>
+              </div>
+              <div class="action-group" aria-label="Itens da cotação">
+                <button class="primary-button" id="addItemButton" type="button">
+                  <span aria-hidden="true">+</span>
+                  <span>Item</span>
+                </button>
+                <button class="danger-button" id="clearQuoteButton" type="button">
+                  <span>Remover cotação atual</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-search">
+            <label class="sr-only" for="itemSearchInput">Buscar item</label>
+            <input id="itemSearchInput" type="search" placeholder="Buscar item" autocomplete="off" />
           </div>
 
           <div class="table-wrap">
@@ -1167,6 +1376,8 @@
       const quotedItems = document.querySelector("#quotedItems");
       const estimatedSavings = document.querySelector("#estimatedSavings");
       const comparisonStatus = document.querySelector("#comparisonStatus");
+      const itemSearchInput = document.querySelector("#itemSearchInput");
+      const quantityModeButton = document.querySelector("#quantityModeButton");
       const printReport = document.querySelector("#printReport");
       const dataModal = document.querySelector("#dataModal");
       const exportSuppliersToggle = document.querySelector("#exportSuppliersToggle");
@@ -1181,6 +1392,9 @@
 
       document.querySelector("#addSupplierButton").addEventListener("click", addSupplier);
       document.querySelector("#addItemButton").addEventListener("click", addItem);
+      quantityModeButton.addEventListener("click", toggleQuantityMode);
+      document.querySelector("#sortItemsButton").addEventListener("click", sortItemsAlphabetically);
+      itemSearchInput.addEventListener("input", renderTable);
       document.querySelector("#clearSuppliersButton").addEventListener("click", clearSuppliers);
       document.querySelector("#clearQuoteButton").addEventListener("click", clearCurrentQuote);
       document.querySelector("#dataButton").addEventListener("click", openDataModal);
@@ -1212,7 +1426,7 @@
           console.warn("Não foi possível carregar os dados salvos.", error);
         }
 
-        return cloneData(sampleState);
+        return normalizeState(cloneData(sampleState));
       }
 
       function normalizeState(nextState) {
@@ -1220,6 +1434,7 @@
         const items = Array.isArray(nextState.items) ? nextState.items : [];
 
         return {
+          useQuantities: Boolean(nextState.useQuantities),
           suppliers: suppliers.map((supplier) => ({
             id: supplier.id || createId("s"),
             name: normalizeSupplierName(supplier.name || "Fornecedor")
@@ -1227,6 +1442,7 @@
           items: items.map((item) => ({
             id: item.id || createId("i"),
             name: normalizeItemName(item.name || ""),
+            packageQuantities: normalizePackageQuantities(item.packageQuantities),
             prices: item.prices || {}
           }))
         };
@@ -1255,6 +1471,25 @@
         return fixes[trimmed] || trimmed;
       }
 
+      function normalizeQuantityValue(value) {
+        return formatEditableQuantity(String(value ?? "1"));
+      }
+
+      function normalizePackageQuantities(packageQuantities) {
+        if (!packageQuantities || typeof packageQuantities !== "object") {
+          return {};
+        }
+
+        return Object.fromEntries(Object.entries(packageQuantities).map(([supplierId, value]) => [
+          supplierId,
+          normalizePackageQuantityValue(value)
+        ]));
+      }
+
+      function normalizePackageQuantityValue(value) {
+        return formatEditableQuantity(parsePackageQuantity(value));
+      }
+
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1264,10 +1499,28 @@
       }
 
       function render() {
+        renderQuantityModeButton();
         renderSuppliers();
         renderTable();
         renderSummary();
         saveState();
+      }
+
+      function renderQuantityModeButton() {
+        const enabled = isQuantityModeEnabled();
+        const label = quantityModeButton.querySelector("[data-role='quantity-mode-label']");
+        label.textContent = enabled ? "Quantidades ON" : "Quantidades OFF";
+        quantityModeButton.classList.toggle("active", enabled);
+        quantityModeButton.setAttribute("aria-pressed", String(enabled));
+      }
+
+      function toggleQuantityMode() {
+        state.useQuantities = !isQuantityModeEnabled();
+        render();
+      }
+
+      function isQuantityModeEnabled() {
+        return Boolean(state.useQuantities);
       }
 
       function renderSuppliers() {
@@ -1307,23 +1560,39 @@
         });
 
         headerRow.append(
-          createHeaderCell("Escolha", "result-column"),
+          createHeaderCell("Melhor compra", "result-column"),
           createHeaderCell("", "action-column")
         );
         quoteHead.appendChild(headerRow);
+
+        const visibleItems = getFilteredItems();
+        const colSpan = state.suppliers.length + 3;
 
         if (!state.items.length) {
           const emptyRow = document.createElement("tr");
           const emptyCell = document.createElement("td");
           emptyCell.className = "empty-state";
-          emptyCell.colSpan = state.suppliers.length + 3;
+          emptyCell.colSpan = colSpan;
           emptyCell.textContent = "Nenhum item cadastrado.";
           emptyRow.appendChild(emptyCell);
           quoteBody.appendChild(emptyRow);
+          comparisonStatus.textContent = `${state.items.length} itens e ${state.suppliers.length} fornecedores em comparação.`;
           return;
         }
 
-        state.items.forEach((item) => {
+        if (!visibleItems.length) {
+          const emptyRow = document.createElement("tr");
+          const emptyCell = document.createElement("td");
+          emptyCell.className = "empty-state";
+          emptyCell.colSpan = colSpan;
+          emptyCell.textContent = "Nenhum item encontrado na busca.";
+          emptyRow.appendChild(emptyCell);
+          quoteBody.appendChild(emptyRow);
+          comparisonStatus.textContent = `0 de ${state.items.length} itens encontrados.`;
+          return;
+        }
+
+        visibleItems.forEach((item) => {
           const comparison = compareItem(item);
           const row = document.createElement("tr");
 
@@ -1353,6 +1622,9 @@
               cell.classList.add("missing-price");
             }
 
+            const quoteWrap = document.createElement("div");
+            quoteWrap.className = "quote-entry";
+
             const wrap = document.createElement("label");
             wrap.className = "price-cell";
 
@@ -1363,7 +1635,7 @@
             const input = document.createElement("input");
             input.inputMode = "decimal";
             input.value = value;
-            input.placeholder = "0,00";
+            input.placeholder = "Sem preço";
             input.addEventListener("input", (event) => {
               item.prices[supplier.id] = event.target.value;
               refreshRowComparison(row, item);
@@ -1378,13 +1650,43 @@
             });
 
             wrap.append(label, input);
-            cell.appendChild(wrap);
+
+            quoteWrap.append(wrap);
+
+            if (isQuantityModeEnabled()) {
+              const packageWrap = document.createElement("label");
+              packageWrap.className = "package-cell";
+              const packageText = document.createElement("span");
+              packageText.textContent = "Vem com";
+              const packageInput = document.createElement("input");
+              packageInput.inputMode = "decimal";
+              packageInput.value = getPackageQuantityValue(item, supplier.id);
+              packageInput.placeholder = "1";
+              packageInput.title = "Unidades que vêm nesse preço";
+              packageInput.addEventListener("input", (event) => {
+                setPackageQuantityValue(item, supplier.id, event.target.value);
+                refreshRowComparison(row, item);
+                renderSummary();
+                saveState();
+              });
+
+              packageInput.addEventListener("blur", (event) => {
+                event.target.value = normalizePackageQuantityValue(event.target.value);
+                setPackageQuantityValue(item, supplier.id, event.target.value);
+                render();
+              });
+
+              packageWrap.append(packageText, packageInput);
+              quoteWrap.append(packageWrap);
+            }
+
+            cell.appendChild(quoteWrap);
             row.appendChild(cell);
           });
 
           const winnerCell = document.createElement("td");
           winnerCell.className = "result-column";
-          winnerCell.dataset.label = "Escolha";
+          winnerCell.dataset.label = "Melhor compra";
           const winner = document.createElement("span");
           winner.className = "winner";
           winner.dataset.role = "winner";
@@ -1410,7 +1712,34 @@
           quoteBody.appendChild(row);
         });
 
-        comparisonStatus.textContent = `${state.items.length} itens e ${state.suppliers.length} fornecedores em comparação.`;
+        const searchTerm = getItemSearchTerm();
+        comparisonStatus.textContent = searchTerm
+          ? `${visibleItems.length} de ${state.items.length} itens encontrados.`
+          : `${state.items.length} itens e ${state.suppliers.length} fornecedores em comparação.`;
+      }
+
+      function getFilteredItems() {
+        const searchTerm = normalizeSearchTerm(getItemSearchTerm());
+
+        if (!searchTerm) {
+          return state.items;
+        }
+
+        return state.items.filter((item) => {
+          return normalizeSearchTerm(item.name).includes(searchTerm);
+        });
+      }
+
+      function getItemSearchTerm() {
+        return itemSearchInput.value.trim();
+      }
+
+      function normalizeSearchTerm(value) {
+        return String(value || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLocaleLowerCase("pt-BR")
+          .trim();
       }
 
       function refreshRowComparison(row, item) {
@@ -1436,26 +1765,31 @@
       }
 
       function renderSummary() {
-        const comparisons = state.items.map(compareItem);
-        const total = comparisons.reduce((sum, comparison) => {
-          return sum + (comparison.bestPrice || 0);
+        const comparisons = state.items.map((item) => ({
+          item,
+          comparison: compareItem(item)
+        }));
+        const total = comparisons.reduce((sum, entry) => {
+          return sum + (entry.comparison.bestPrice || 0);
         }, 0);
 
         const savings = state.items.reduce((sum, item) => {
-          const prices = state.suppliers
-            .map((supplier) => parsePrice(item.prices[supplier.id]))
+          const totals = state.suppliers
+            .map((supplier) => {
+              return getComparablePrice(item, supplier);
+            })
             .filter((price) => Number.isFinite(price));
 
-          if (prices.length < 2) {
+          if (totals.length < 2) {
             return sum;
           }
 
-          return sum + (Math.max(...prices) - Math.min(...prices));
+          return sum + (Math.max(...totals) - Math.min(...totals));
         }, 0);
 
         const winCounts = new Map(state.suppliers.map((supplier) => [supplier.id, 0]));
-        comparisons.forEach((comparison) => {
-          comparison.bestSupplierIds.forEach((id) => {
+        comparisons.forEach((entry) => {
+          entry.comparison.bestSupplierIds.forEach((id) => {
             winCounts.set(id, (winCounts.get(id) || 0) + 1);
           });
         });
@@ -1468,7 +1802,7 @@
         bestSupplier.textContent = leadingSupplier && leadingSupplier.wins
           ? `${leadingSupplier.supplier.name} (${leadingSupplier.wins})`
           : "-";
-        quotedItems.textContent = String(comparisons.filter((comparison) => comparison.bestPrice !== null).length);
+        quotedItems.textContent = String(comparisons.filter((entry) => entry.comparison.bestPrice !== null).length);
         estimatedSavings.textContent = formatCurrency(savings);
       }
 
@@ -1499,13 +1833,49 @@
         return cell;
       }
 
+      function getPackageQuantityValue(item, supplierId) {
+        if (!item.packageQuantities) {
+          item.packageQuantities = {};
+        }
+
+        return item.packageQuantities[supplierId] || "1";
+      }
+
+      function setPackageQuantityValue(item, supplierId, value) {
+        if (!item.packageQuantities) {
+          item.packageQuantities = {};
+        }
+
+        item.packageQuantities[supplierId] = value;
+      }
+
+      function getPackageQuantity(item, supplierId) {
+        return parsePackageQuantity(getPackageQuantityValue(item, supplierId));
+      }
+
+      function getComparablePrice(item, supplier) {
+        const price = parsePrice(item.prices[supplier.id]);
+
+        if (!Number.isFinite(price)) {
+          return Number.NaN;
+        }
+
+        if (!isQuantityModeEnabled()) {
+          return price;
+        }
+
+        return price / getPackageQuantity(item, supplier.id);
+      }
+
       function compareItem(item) {
         const prices = state.suppliers
-          .map((supplier) => ({
-            id: supplier.id,
-            name: supplier.name || "Fornecedor",
-            value: parsePrice(item.prices[supplier.id])
-          }))
+          .map((supplier) => {
+            return {
+              id: supplier.id,
+              name: supplier.name || "Fornecedor",
+              value: getComparablePrice(item, supplier)
+            };
+          })
           .filter((entry) => Number.isFinite(entry.value));
 
         if (!prices.length) {
@@ -1514,9 +1884,12 @@
 
         const bestPrice = Math.min(...prices.map((entry) => entry.value));
         const winners = prices.filter((entry) => entry.value === bestPrice);
+        const bestText = isQuantityModeEnabled()
+          ? `${formatCurrency(bestPrice)}/un`
+          : formatCurrency(bestPrice);
         const label = winners.length > 1
-          ? `Empate ${formatCurrency(bestPrice)}`
-          : `${winners[0].name} ${formatCurrency(bestPrice)}`;
+          ? `Empate ${bestText}`
+          : `${winners[0].name} ${bestText}`;
 
         return {
           label,
@@ -1530,6 +1903,7 @@
         state.suppliers.push(supplier);
         state.items.forEach((item) => {
           item.prices[supplier.id] = "";
+          setPackageQuantityValue(item, supplier.id, "1");
         });
         render();
       }
@@ -1542,6 +1916,9 @@
         state.suppliers = state.suppliers.filter((supplier) => supplier.id !== id);
         state.items.forEach((item) => {
           delete item.prices[id];
+          if (item.packageQuantities) {
+            delete item.packageQuantities[id];
+          }
         });
         render();
       }
@@ -1559,13 +1936,16 @@
         state.suppliers = [];
         state.items.forEach((item) => {
           item.prices = {};
+          item.packageQuantities = {};
         });
         render();
       }
 
       function addItem() {
         const prices = Object.fromEntries(state.suppliers.map((supplier) => [supplier.id, ""]));
-        state.items.push({ id: createId("i"), name: "", prices });
+        const packageQuantities = Object.fromEntries(state.suppliers.map((supplier) => [supplier.id, "1"]));
+        state.items.push({ id: createId("i"), name: "", packageQuantities, prices });
+        itemSearchInput.value = "";
         render();
         const lastRowInput = quoteBody.querySelector("tr:last-child td:first-child input");
         if (lastRowInput) {
@@ -1575,6 +1955,38 @@
 
       function removeItem(id) {
         state.items = state.items.filter((item) => item.id !== id);
+        render();
+      }
+
+      function sortItemsAlphabetically() {
+        if (state.items.length < 2) {
+          return;
+        }
+
+        const collator = new Intl.Collator("pt-BR", {
+          numeric: true,
+          sensitivity: "base"
+        });
+
+        state.items = [...state.items].sort((a, b) => {
+          const firstName = (a.name || "").trim();
+          const secondName = (b.name || "").trim();
+
+          if (!firstName && !secondName) {
+            return 0;
+          }
+
+          if (!firstName) {
+            return 1;
+          }
+
+          if (!secondName) {
+            return -1;
+          }
+
+          return collator.compare(firstName, secondName);
+        });
+
         render();
       }
 
@@ -1593,7 +2005,7 @@
       }
 
       function resetSample() {
-        state = cloneData(sampleState);
+        state = normalizeState(cloneData(sampleState));
         render();
       }
 
@@ -1612,28 +2024,45 @@
       function createOverviewPdf(analysis) {
         const doc = createPdfDoc("landscape");
         let page = addPdfPage(doc);
-        let top = drawPdfHeader(page, "Relatório de cotação", "Comparativo de fornecedores com menor preço por item, percentuais e economia.");
+        let top = drawPdfHeader(page, "Relatório de cotação", getQuantityModeDescription());
 
         top = drawPdfMetrics(page, top, [
-          ["Total comprando os menores", formatCurrency(analysis.totalBest)],
-          ["Economia potencial", formatCurrency(analysis.potentialSavings)],
-          ["Fornecedor com mais menores", analysis.leadingSupplier && analysis.leadingSupplier.winCount ? analysis.leadingSupplier.supplier.name : "-"],
+          ["Total escolhendo menores", formatCurrency(analysis.totalBest)],
+          ["Diferença potencial", formatCurrency(analysis.potentialSavings)],
+          ["Mais vitórias", getLeadingSupplierLabel(analysis, 2)],
           ["Itens com cotação", `${analysis.quotedItems.length} de ${state.items.length}`]
         ]);
 
+        ({ page, top } = ensurePdfSectionSpace(doc, page, top, 110));
+        drawPdfText(page, 28, top, "O que comprar de quem", 13, "F2", "#111827");
+        top += 18;
+        ({ page, top } = drawPdfTable(doc, page, top, [
+          { label: "Item", width: 190 },
+          { label: "Comprar de", width: 140 },
+          { label: "Valor usado", width: 96, align: "right" },
+          { label: "Base", width: 300 }
+        ], getPurchaseRecommendations(analysis).map((recommendation) => [
+          recommendation.itemName,
+          recommendation.supplierNames,
+          recommendation.value,
+          recommendation.basis
+        ]), { fontSize: 8, headerSize: 7 }));
+
+        top += 12;
+        ({ page, top } = ensurePdfSectionSpace(doc, page, top, 100));
         drawPdfText(page, 28, top, "Ranking por fornecedor", 13, "F2", "#111827");
         top += 18;
         ({ page, top } = drawPdfTable(doc, page, top, [
-          { label: "Fornecedor", width: 120 },
-          { label: "Cotados", width: 56, align: "center" },
-          { label: "Menores", width: 56, align: "center" },
-          { label: "Total cotado", width: 90, align: "right" },
-          { label: "Economia", width: 86, align: "right" },
-          { label: "% acima", width: 68, align: "right" },
-          { label: "Obs.", width: 96 }
+          { label: "Fornecedor", width: 138 },
+          { label: "Cotou", width: 62, align: "center" },
+          { label: "Vitórias", width: 60, align: "center" },
+          { label: "Soma comparada", width: 106, align: "right" },
+          { label: "Diferença p/ melhor", width: 118, align: "right" },
+          { label: "% acima", width: 76, align: "right" },
+          { label: "Cobertura", width: 150 }
         ], analysis.supplierStats.map((stat) => [
           stat.supplier.name || "Fornecedor",
-          String(stat.quotedCount),
+          `${stat.quotedCount}/${state.items.length}`,
           String(stat.winCount),
           stat.quotedCount ? formatCurrency(stat.supplierTotal) : "-",
           stat.quotedCount ? formatCurrency(stat.extraCost) : "-",
@@ -1641,30 +2070,36 @@
           stat.missingCount ? `${stat.missingCount} sem cotação` : "Completo"
         ]), { fontSize: 8, headerSize: 7 }));
 
-        top += 12;
+        top += 6;
+        ({ page, top } = ensurePdfSectionSpace(doc, page, top, 40));
+        drawPdfText(page, 28, top, "Atenção: fornecedores com itens sem cotação entram no ranking apenas pelos itens que cotaram.", 8, "F1", "#92400e");
+        top += 18;
+
+        ({ page, top } = ensurePdfSectionSpace(doc, page, top, 100));
         drawPdfText(page, 28, top, "Maiores oportunidades de economia", 13, "F2", "#111827");
         top += 18;
         ({ page, top } = drawPdfTable(doc, page, top, [
           { label: "Item", width: 170 },
-          { label: "Menor preço", width: 130 },
-          { label: "Maior preço", width: 130 },
-          { label: "Economia", width: 80, align: "right" },
+          { label: "Melhor compra", width: 120 },
+          { label: "Maior valor", width: 120 },
+          { label: "Diferença", width: 80, align: "right" },
           { label: "% abaixo", width: 80, align: "right" }
         ], (analysis.topSavings.length ? analysis.topSavings : []).map((itemAnalysis) => [
           itemAnalysis.item.name || "Item",
-          `${itemAnalysis.bestSupplierNames.join(", ")} ${formatCurrency(itemAnalysis.bestUnitPrice)}`,
-          `${itemAnalysis.highestSupplierNames.join(", ")} ${formatCurrency(itemAnalysis.highestUnitPrice)}`,
+          `${itemAnalysis.bestSupplierNames.join(", ")} ${formatComparablePrice(itemAnalysis.bestTotal)}`,
+          `${itemAnalysis.highestSupplierNames.join(", ")} ${formatComparablePrice(itemAnalysis.highestTotal)}`,
           formatCurrency(itemAnalysis.savingVsHighest),
           itemAnalysis.percentBelowHighest === null ? "-" : formatPercent(itemAnalysis.percentBelowHighest)
         ]), { fontSize: 8, headerSize: 7 }));
 
         top += 12;
+        ({ page, top } = ensurePdfSectionSpace(doc, page, top, 100));
         drawPdfText(page, 28, top, "Comparativo completo por item", 13, "F2", "#111827");
         top += 18;
 
         const usable = page.width - 56;
         const itemWidth = 126;
-        const bestWidth = 112;
+        const bestWidth = 108;
         const supplierWidth = Math.max(56, (usable - itemWidth - bestWidth) / Math.max(1, state.suppliers.length));
         const columns = [
           { label: "Item", width: itemWidth },
@@ -1673,19 +2108,20 @@
         ];
         const rows = analysis.itemAnalyses.map((itemAnalysis) => [
           itemAnalysis.item.name || "Item",
-          itemAnalysis.bestUnitPrice === null ? "-" : `${itemAnalysis.bestSupplierNames.join(", ")} ${formatCurrency(itemAnalysis.bestUnitPrice)}`,
+          itemAnalysis.bestTotal === null ? "-" : `${itemAnalysis.bestSupplierNames.join(", ")} ${formatComparablePrice(itemAnalysis.bestTotal)}`,
           ...itemAnalysis.quotes.map((quote) => {
-            if (!Number.isFinite(quote.unitPrice)) {
+            if (!Number.isFinite(quote.total)) {
               return "Sem cotação";
             }
             const isBest = itemAnalysis.bestSupplierIds.includes(quote.supplier.id);
-            const percentAboveBest = itemAnalysis.bestUnitPrice && itemAnalysis.bestUnitPrice > 0
-              ? ((quote.unitPrice - itemAnalysis.bestUnitPrice) / itemAnalysis.bestUnitPrice) * 100
+            const percentAboveBest = itemAnalysis.bestTotal && itemAnalysis.bestTotal > 0
+              ? ((quote.total - itemAnalysis.bestTotal) / itemAnalysis.bestTotal) * 100
               : null;
-            return isBest ? `${formatCurrency(quote.unitPrice)} menor` : `${formatCurrency(quote.unitPrice)} +${formatPercent(percentAboveBest)}`;
+            const quoteText = formatQuoteComparison(quote);
+            return isBest ? `${quoteText} melhor` : `${quoteText} +${formatPercent(percentAboveBest)}`;
           })
         ]);
-        drawPdfTable(doc, page, top, columns, rows, { fontSize: 7, headerSize: 6, highlightBestRows: analysis.itemAnalyses });
+        drawPdfTable(doc, page, top, columns, rows, { fontSize: 7, headerSize: 6, highlightBestRows: analysis.itemAnalyses, highlightOffset: 2 });
 
         return buildPdfBlob(doc);
       }
@@ -1695,9 +2131,9 @@
         let page = addPdfPage(doc);
         let top = drawPdfHeader(page, "Lista de cotação", "Tabela visual semelhante à folha usada na cotação manual.");
         top = drawPdfMetrics(page, top, [
-          ["Total comprando os menores", formatCurrency(analysis.totalBest)],
+          ["Total comparado", formatCurrency(analysis.totalBest)],
           ["Economia potencial", formatCurrency(analysis.potentialSavings)],
-          ["Fornecedor com mais menores", analysis.leadingSupplier && analysis.leadingSupplier.winCount ? analysis.leadingSupplier.supplier.name : "-"],
+          ["Fornecedor com mais vitórias", analysis.leadingSupplier && analysis.leadingSupplier.winCount ? analysis.leadingSupplier.supplier.name : "-"],
           ["Itens com cotação", `${analysis.quotedItems.length} de ${state.items.length}`]
         ]);
 
@@ -1705,7 +2141,7 @@
         top = drawQuoteSheetHeader(page, top, table);
 
         analysis.itemAnalyses.forEach((itemAnalysis) => {
-          const rowHeight = Math.max(32, wrapPdfText(itemAnalysis.item.name || "Item", table.itemWidth - 14, 12).length * 15 + 10);
+          const rowHeight = Math.max(42, wrapPdfText(itemAnalysis.item.name || "Item", table.itemWidth - 14, 12).length * 15 + 10);
           if (top + rowHeight > page.height - 30) {
             page = addPdfPage(doc);
             top = drawPdfHeader(page, "Lista de cotação", "Continuação da tabela de fornecedores.");
@@ -1716,7 +2152,7 @@
           top += rowHeight;
         });
 
-        drawPdfText(page, 28, Math.min(top + 12, page.height - 44), "Valores destacados em amarelo indicam o menor preço encontrado para o item.", 9, "F1", "#4b5563");
+        drawPdfText(page, 28, Math.min(top + 12, page.height - 44), "Valores destacados em amarelo indicam o melhor valor comparado para o item.", 9, "F1", "#4b5563");
         return buildPdfBlob(doc);
       }
 
@@ -1738,6 +2174,18 @@
           drawPdfText(page, x + 7, top + 24, value, 11, "F2", "#111827");
         });
         return top + 56;
+      }
+
+      function ensurePdfSectionSpace(doc, page, top, minSpace = 80) {
+        if (top + minSpace <= page.height - 28) {
+          return { page, top };
+        }
+
+        const newPage = addPdfPage(doc);
+        return {
+          page: newPage,
+          top: drawPdfHeader(newPage, "Relatório de cotação", "Continuação.")
+        };
       }
 
       function getDetailedTableLayout(page) {
@@ -1770,12 +2218,15 @@
           size: 12
         });
         itemAnalysis.quotes.forEach((quote, index) => {
-          const isBest = Number.isFinite(quote.unitPrice) && itemAnalysis.bestSupplierIds.includes(quote.supplier.id);
-          drawPdfCell(page, table.x + table.itemWidth + index * table.supplierWidth, top, table.supplierWidth, rowHeight, Number.isFinite(quote.unitPrice) ? formatCurrency(quote.unitPrice) : "-", {
+          const isBest = Number.isFinite(quote.total) && itemAnalysis.bestSupplierIds.includes(quote.supplier.id);
+          const quoteText = Number.isFinite(quote.total)
+            ? formatQuoteComparison(quote)
+            : "-";
+          drawPdfCell(page, table.x + table.itemWidth + index * table.supplierWidth, top, table.supplierWidth, rowHeight, quoteText, {
             fill: isBest ? "#fff176" : "#ffffff",
-            color: Number.isFinite(quote.unitPrice) ? "#111827" : "#9ca3af",
+            color: Number.isFinite(quote.total) ? "#111827" : "#9ca3af",
             font: isBest ? "F2" : "F1",
-            size: 12,
+            size: 9,
             align: "center",
             stroke: "#4b5563",
             lineWidth: 1.1
@@ -1817,7 +2268,7 @@
           let colX = x;
           row.forEach((cell, index) => {
             const itemAnalysis = options.highlightBestRows && options.highlightBestRows[rowIndex];
-            const supplierIndex = index - 2;
+            const supplierIndex = index - (options.highlightOffset || 2);
             const isBest = itemAnalysis && supplierIndex >= 0 && itemAnalysis.quotes[supplierIndex] && itemAnalysis.bestSupplierIds.includes(itemAnalysis.quotes[supplierIndex].supplier.id);
             drawPdfCell(page, colX, top, columns[index].width, rowHeight, cell, {
               fill: isBest ? "#dff3ea" : "#ffffff",
@@ -2006,16 +2457,23 @@
       }
 
       function buildQuoteAnalysis() {
+        const quantityMode = isQuantityModeEnabled();
         const itemAnalyses = state.items.map((item) => {
           const quotes = state.suppliers.map((supplier) => {
-            const unitPrice = parsePrice(item.prices[supplier.id]);
+            const packagePrice = parsePrice(item.prices[supplier.id]);
+            const packageQuantity = getPackageQuantity(item, supplier.id);
+            const unitPrice = Number.isFinite(packagePrice)
+              ? (quantityMode ? packagePrice / packageQuantity : packagePrice)
+              : Number.NaN;
             return {
               supplier,
+              packagePrice,
+              packageQuantity,
               unitPrice,
-              total: Number.isFinite(unitPrice) ? unitPrice : null
+              total: unitPrice
             };
           });
-          const validQuotes = quotes.filter((quote) => Number.isFinite(quote.unitPrice));
+          const validQuotes = quotes.filter((quote) => Number.isFinite(quote.total));
 
           if (!validQuotes.length) {
             return {
@@ -2026,31 +2484,35 @@
               bestSupplierIds: [],
               bestSupplierNames: [],
               highestUnitPrice: null,
+              highestTotal: null,
               highestSupplierNames: [],
               savingVsHighest: 0,
               percentBelowHighest: null
             };
           }
 
-          const bestUnitPrice = Math.min(...validQuotes.map((quote) => quote.unitPrice));
-          const highestUnitPrice = Math.max(...validQuotes.map((quote) => quote.unitPrice));
-          const bestQuotes = validQuotes.filter((quote) => quote.unitPrice === bestUnitPrice);
-          const highestQuotes = validQuotes.filter((quote) => quote.unitPrice === highestUnitPrice);
+          const bestTotal = Math.min(...validQuotes.map((quote) => quote.total));
+          const highestTotal = Math.max(...validQuotes.map((quote) => quote.total));
+          const bestQuotes = validQuotes.filter((quote) => quote.total === bestTotal);
+          const highestQuotes = validQuotes.filter((quote) => quote.total === highestTotal);
+          const bestUnitPrice = bestQuotes[0].unitPrice;
+          const highestUnitPrice = highestQuotes[0].unitPrice;
           const savingVsHighest = validQuotes.length > 1
-            ? highestUnitPrice - bestUnitPrice
+            ? highestTotal - bestTotal
             : 0;
-          const percentBelowHighest = validQuotes.length > 1 && highestUnitPrice > 0
-            ? ((highestUnitPrice - bestUnitPrice) / highestUnitPrice) * 100
+          const percentBelowHighest = validQuotes.length > 1 && highestTotal > 0
+            ? ((highestTotal - bestTotal) / highestTotal) * 100
             : null;
 
           return {
             item,
             quotes,
             bestUnitPrice,
-            bestTotal: bestUnitPrice,
+            bestTotal,
             bestSupplierIds: bestQuotes.map((quote) => quote.supplier.id),
             bestSupplierNames: bestQuotes.map((quote) => quote.supplier.name || "Fornecedor"),
             highestUnitPrice,
+            highestTotal,
             highestSupplierNames: highestQuotes.map((quote) => quote.supplier.name || "Fornecedor"),
             savingVsHighest,
             percentBelowHighest
@@ -2071,7 +2533,7 @@
           itemAnalyses.forEach((analysis) => {
             const quote = analysis.quotes.find((entry) => entry.supplier.id === supplier.id);
 
-            if (quote && Number.isFinite(quote.unitPrice)) {
+            if (quote && Number.isFinite(quote.total)) {
               quotedCount += 1;
               supplierTotal += quote.total;
 
@@ -2113,6 +2575,9 @@
         });
 
         const leadingSupplier = [...supplierStats].sort((a, b) => b.winCount - a.winCount)[0];
+        const leadingSuppliers = leadingSupplier && leadingSupplier.winCount
+          ? supplierStats.filter((stat) => stat.winCount === leadingSupplier.winCount)
+          : [];
         const topSavings = itemAnalyses
           .filter((analysis) => analysis.savingVsHighest > 0)
           .sort((a, b) => b.savingVsHighest - a.savingVsHighest)
@@ -2125,8 +2590,59 @@
           totalBest,
           potentialSavings,
           leadingSupplier,
+          leadingSuppliers,
           topSavings
         };
+      }
+
+      function getQuantityModeDescription() {
+        return isQuantityModeEnabled()
+          ? "Quantidades ligadas: comparação por unidade (preço dividido pelo campo Vem com)."
+          : "Quantidades desligadas: comparação pelo preço informado.";
+      }
+
+      function getLeadingSupplierLabel(analysis, maxNames = Infinity) {
+        const leaders = analysis.leadingSuppliers || [];
+        if (!leaders.length) {
+          return "-";
+        }
+
+        const names = leaders.map((stat) => stat.supplier.name || "Fornecedor");
+        const visibleNames = names.slice(0, maxNames);
+        const hiddenCount = names.length - visibleNames.length;
+        const suffix = hiddenCount > 0 ? ` +${hiddenCount}` : "";
+        return `${visibleNames.join(", ")}${suffix} (${leaders[0].winCount})`;
+      }
+
+      function getBestQuotes(itemAnalysis) {
+        return itemAnalysis.quotes.filter((quote) => (
+          Number.isFinite(quote.total)
+          && itemAnalysis.bestSupplierIds.includes(quote.supplier.id)
+        ));
+      }
+
+      function getBestQuoteBasis(itemAnalysis) {
+        const bestQuotes = getBestQuotes(itemAnalysis);
+        if (!bestQuotes.length) {
+          return "Sem cotação";
+        }
+
+        if (!isQuantityModeEnabled()) {
+          return "Preço informado";
+        }
+
+        return bestQuotes
+          .map((quote) => `${quote.supplier.name || "Fornecedor"}: ${formatCurrency(quote.packagePrice)} / vem com ${formatEditableQuantity(quote.packageQuantity)}`)
+          .join("; ");
+      }
+
+      function getPurchaseRecommendations(analysis) {
+        return analysis.itemAnalyses.map((itemAnalysis) => ({
+          itemName: itemAnalysis.item.name || "Item",
+          supplierNames: itemAnalysis.bestTotal === null ? "-" : itemAnalysis.bestSupplierNames.join(", "),
+          value: itemAnalysis.bestTotal === null ? "-" : formatComparablePrice(itemAnalysis.bestTotal),
+          basis: getBestQuoteBasis(itemAnalysis)
+        }));
       }
 
       function renderPrintReport(analysis, mode) {
@@ -2138,33 +2654,60 @@
         const supplierHeaders = state.suppliers
           .map((supplier) => `<th>${escapeHtml(supplier.name || "Fornecedor")}</th>`)
           .join("");
+        const purchaseRows = getPurchaseRecommendations(analysis)
+          .map((recommendation) => `
+            <tr>
+              <td>${escapeHtml(recommendation.itemName)}</td>
+              <td>${escapeHtml(recommendation.supplierNames)}</td>
+              <td>${escapeHtml(recommendation.value)}</td>
+              <td>${escapeHtml(recommendation.basis)}</td>
+            </tr>
+          `)
+          .join("");
 
         return `
           <header class="report-header">
             <div>
               <h1>Relatório de cotação</h1>
-              <p>Comparativo de fornecedores com menor preço por item, percentuais e economia.</p>
+              <p>${escapeHtml(getQuantityModeDescription())}</p>
             </div>
             <p class="report-date">Gerado em<br><strong>${escapeHtml(generatedAt)}</strong></p>
           </header>
 
           <section class="report-metrics">
             <article class="report-card">
-              <span>Total comprando os menores</span>
+              <span>Total escolhendo menores</span>
               <strong>${formatCurrency(analysis.totalBest)}</strong>
             </article>
             <article class="report-card">
-              <span>Economia potencial</span>
+              <span>Diferença potencial</span>
               <strong>${formatCurrency(analysis.potentialSavings)}</strong>
             </article>
             <article class="report-card">
-              <span>Fornecedor com mais menores</span>
-              <strong>${analysis.leadingSupplier && analysis.leadingSupplier.winCount ? escapeHtml(analysis.leadingSupplier.supplier.name) : "-"}</strong>
+              <span>Mais vitórias</span>
+              <strong>${escapeHtml(getLeadingSupplierLabel(analysis))}</strong>
             </article>
             <article class="report-card">
               <span>Itens com cotação</span>
               <strong>${analysis.quotedItems.length} de ${state.items.length}</strong>
             </article>
+          </section>
+
+          <section class="report-card report-section">
+            <h2>O que comprar de quem</h2>
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Comprar de</th>
+                  <th>Valor usado</th>
+                  <th>Base</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${purchaseRows}
+              </tbody>
+            </table>
           </section>
 
           <section class="report-grid">
@@ -2174,19 +2717,19 @@
                 <thead>
                   <tr>
                     <th>Fornecedor</th>
-                    <th>Itens cotados</th>
-                    <th>Menores</th>
-                    <th>Total cotado</th>
-                    <th>Economia usando menor por item</th>
-                    <th>% acima do menor</th>
-                    <th>Obs.</th>
+                    <th>Cotou</th>
+                    <th>Vitórias</th>
+                    <th>Soma comparada</th>
+                    <th>Diferença para melhor</th>
+                    <th>% acima da melhor compra</th>
+                    <th>Cobertura</th>
                   </tr>
                 </thead>
                 <tbody>
                   ${analysis.supplierStats.map((stat) => `
                     <tr>
                       <td>${escapeHtml(stat.supplier.name || "Fornecedor")}</td>
-                      <td>${stat.quotedCount}</td>
+                      <td>${stat.quotedCount}/${state.items.length}</td>
                       <td>${stat.winCount}</td>
                       <td>${stat.quotedCount ? formatCurrency(stat.supplierTotal) : "-"}</td>
                       <td>${stat.quotedCount ? formatCurrency(stat.extraCost) : "-"}</td>
@@ -2196,7 +2739,7 @@
                   `).join("")}
                 </tbody>
               </table>
-              <p class="report-note">A economia por fornecedor compara apenas os itens que aquele fornecedor cotou.</p>
+              <p class="report-note">Atenção: fornecedores com itens sem cotação entram no ranking apenas pelos itens que cotaram.</p>
             </article>
 
             <article class="report-card">
@@ -2205,9 +2748,9 @@
                 <thead>
                   <tr>
                     <th>Item</th>
-                    <th>Menor preço</th>
-                    <th>Maior preço</th>
-                    <th>Economia</th>
+                    <th>Melhor compra</th>
+                    <th>Maior valor</th>
+                    <th>Diferença</th>
                     <th>Menor está abaixo do maior</th>
                   </tr>
                 </thead>
@@ -2215,8 +2758,8 @@
                   ${analysis.topSavings.length ? analysis.topSavings.map((itemAnalysis) => `
                     <tr>
                       <td>${escapeHtml(itemAnalysis.item.name || "Item")}</td>
-                      <td>${escapeHtml(itemAnalysis.bestSupplierNames.join(", "))}<br>${formatCurrency(itemAnalysis.bestUnitPrice)}</td>
-                      <td>${escapeHtml(itemAnalysis.highestSupplierNames.join(", "))}<br>${formatCurrency(itemAnalysis.highestUnitPrice)}</td>
+                      <td>${escapeHtml(itemAnalysis.bestSupplierNames.join(", "))}<br>${formatComparablePrice(itemAnalysis.bestTotal)}</td>
+                      <td>${escapeHtml(itemAnalysis.highestSupplierNames.join(", "))}<br>${formatComparablePrice(itemAnalysis.highestTotal)}</td>
                       <td>${formatCurrency(itemAnalysis.savingVsHighest)}</td>
                       <td>${itemAnalysis.percentBelowHighest === null ? "-" : formatPercent(itemAnalysis.percentBelowHighest)}</td>
                     </tr>
@@ -2262,7 +2805,7 @@
 
           <section class="quote-sheet-summary">
             <article class="report-card">
-              <span>Total comprando os menores</span>
+              <span>Total comparado</span>
               <strong>${formatCurrency(analysis.totalBest)}</strong>
             </article>
             <article class="report-card">
@@ -2270,7 +2813,7 @@
               <strong>${formatCurrency(analysis.potentialSavings)}</strong>
             </article>
             <article class="report-card">
-              <span>Fornecedor com mais menores</span>
+              <span>Fornecedor com mais vitórias</span>
               <strong>${analysis.leadingSupplier && analysis.leadingSupplier.winCount ? escapeHtml(analysis.leadingSupplier.supplier.name) : "-"}</strong>
             </article>
             <article class="report-card">
@@ -2291,18 +2834,22 @@
             </tbody>
           </table>
 
-          <p class="report-note">Valores destacados em amarelo indicam o menor preço encontrado para o item.</p>
+          <p class="report-note">Valores destacados em amarelo indicam o melhor valor comparado para o item.</p>
         `;
       }
 
       function renderDetailedQuoteRow(itemAnalysis) {
         const supplierCells = itemAnalysis.quotes.map((quote) => {
-          if (!Number.isFinite(quote.unitPrice)) {
+          if (!Number.isFinite(quote.total)) {
             return `<td class="sheet-price sheet-empty">-</td>`;
           }
 
           const isBest = itemAnalysis.bestSupplierIds.includes(quote.supplier.id);
-          return `<td class="sheet-price ${isBest ? "sheet-best" : ""}">${formatCurrency(quote.unitPrice)}</td>`;
+          return `
+            <td class="sheet-price ${isBest ? "sheet-best" : ""}">
+              ${formatQuoteComparison(quote)}
+            </td>
+          `;
         }).join("");
 
         return `
@@ -2315,39 +2862,42 @@
 
       function renderPrintItemRow(itemAnalysis) {
         const supplierCells = itemAnalysis.quotes.map((quote) => {
-          if (!Number.isFinite(quote.unitPrice)) {
+          if (!Number.isFinite(quote.total)) {
             return `<td class="report-muted">Sem cotação</td>`;
           }
 
           const isBest = itemAnalysis.bestSupplierIds.includes(quote.supplier.id);
-          const extraCost = itemAnalysis.bestUnitPrice !== null
-            ? Math.max(0, quote.unitPrice - itemAnalysis.bestUnitPrice)
+          const extraCost = itemAnalysis.bestTotal !== null
+            ? Math.max(0, quote.total - itemAnalysis.bestTotal)
             : 0;
-          const percentAboveBest = itemAnalysis.bestUnitPrice && itemAnalysis.bestUnitPrice > 0
-            ? ((quote.unitPrice - itemAnalysis.bestUnitPrice) / itemAnalysis.bestUnitPrice) * 100
+          const percentAboveBest = itemAnalysis.bestTotal && itemAnalysis.bestTotal > 0
+            ? ((quote.total - itemAnalysis.bestTotal) / itemAnalysis.bestTotal) * 100
             : null;
+          const packageText = isQuantityModeEnabled()
+            ? `<br><span>${formatCurrency(quote.packagePrice)} / ${formatEditableQuantity(quote.packageQuantity)}</span>`
+            : "";
 
           if (isBest) {
             return `
               <td class="report-best">
-                ${formatCurrency(quote.unitPrice)}<br>
-                <span>menor preço</span>
+                ${formatComparablePrice(quote.total)}<br>
+                <span>melhor compra</span>${packageText}
               </td>
             `;
           }
 
           return `
             <td>
-              ${formatCurrency(quote.unitPrice)}<br>
-              <span class="report-warn">+${formatPercent(percentAboveBest)} sobre o menor</span><br>
+              ${formatComparablePrice(quote.total)}${packageText}<br>
+              <span class="report-warn">+${formatPercent(percentAboveBest)} sobre a melhor</span><br>
               <span class="report-muted">${formatCurrency(extraCost)} a mais</span>
             </td>
           `;
         }).join("");
 
-        const winnerText = itemAnalysis.bestUnitPrice === null
+        const winnerText = itemAnalysis.bestTotal === null
           ? "-"
-          : `${escapeHtml(itemAnalysis.bestSupplierNames.join(", "))}<br>${formatCurrency(itemAnalysis.bestUnitPrice)}`;
+          : `${escapeHtml(itemAnalysis.bestSupplierNames.join(", "))}<br>${formatComparablePrice(itemAnalysis.bestTotal)}`;
 
         return `
           <tr>
@@ -2359,21 +2909,21 @@
       }
 
       function renderDetailedItem(itemAnalysis) {
-        const bestText = itemAnalysis.bestUnitPrice === null
+        const bestText = itemAnalysis.bestTotal === null
           ? "-"
-          : `${escapeHtml(itemAnalysis.bestSupplierNames.join(", "))} - ${formatCurrency(itemAnalysis.bestUnitPrice)}`;
-        const highestText = itemAnalysis.highestUnitPrice === null
+          : `${escapeHtml(itemAnalysis.bestSupplierNames.join(", "))} - ${formatComparablePrice(itemAnalysis.bestTotal)}`;
+        const highestText = itemAnalysis.highestTotal === null
           ? "-"
-          : `${escapeHtml(itemAnalysis.highestSupplierNames.join(", "))} - ${formatCurrency(itemAnalysis.highestUnitPrice)}`;
+          : `${escapeHtml(itemAnalysis.highestSupplierNames.join(", "))} - ${formatComparablePrice(itemAnalysis.highestTotal)}`;
         const rows = itemAnalysis.quotes
           .slice()
           .sort((a, b) => {
-            const aValue = Number.isFinite(a.unitPrice) ? a.unitPrice : Number.POSITIVE_INFINITY;
-            const bValue = Number.isFinite(b.unitPrice) ? b.unitPrice : Number.POSITIVE_INFINITY;
+            const aValue = Number.isFinite(a.total) ? a.total : Number.POSITIVE_INFINITY;
+            const bValue = Number.isFinite(b.total) ? b.total : Number.POSITIVE_INFINITY;
             return aValue - bValue;
           })
           .map((quote) => {
-            if (!Number.isFinite(quote.unitPrice)) {
+            if (!Number.isFinite(quote.total)) {
               return `
                 <tr>
                   <td>${escapeHtml(quote.supplier.name || "Fornecedor")}</td>
@@ -2386,20 +2936,20 @@
             }
 
             const isBest = itemAnalysis.bestSupplierIds.includes(quote.supplier.id);
-            const extraCost = itemAnalysis.bestUnitPrice !== null
-              ? Math.max(0, quote.unitPrice - itemAnalysis.bestUnitPrice)
+            const extraCost = itemAnalysis.bestTotal !== null
+              ? Math.max(0, quote.total - itemAnalysis.bestTotal)
               : 0;
-            const percentAboveBest = itemAnalysis.bestUnitPrice && itemAnalysis.bestUnitPrice > 0
-              ? ((quote.unitPrice - itemAnalysis.bestUnitPrice) / itemAnalysis.bestUnitPrice) * 100
+            const percentAboveBest = itemAnalysis.bestTotal && itemAnalysis.bestTotal > 0
+              ? ((quote.total - itemAnalysis.bestTotal) / itemAnalysis.bestTotal) * 100
               : null;
 
             return `
               <tr>
                 <td>${escapeHtml(quote.supplier.name || "Fornecedor")}</td>
-                <td class="${isBest ? "report-best" : ""}">${formatCurrency(quote.unitPrice)}</td>
+                <td class="${isBest ? "report-best" : ""}">${formatQuoteComparison(quote)}</td>
                 <td>${isBest ? "0%" : `+${formatPercent(percentAboveBest)}`}</td>
                 <td>${isBest ? "-" : formatCurrency(extraCost)}</td>
-                <td>${isBest ? "Melhor compra" : "Mais caro que o menor"}</td>
+                <td>${isBest ? "Melhor compra" : "Mais caro que a melhor"}</td>
               </tr>
             `;
           }).join("");
@@ -2413,7 +2963,7 @@
                 <strong>${bestText}</strong>
               </div>
               <div>
-                <span>Maior preço cotado</span>
+                <span>Maior total cotado</span>
                 <strong>${highestText}</strong>
               </div>
               <div>
@@ -2426,7 +2976,7 @@
                 <tr>
                   <th>Fornecedor</th>
                   <th>Preço</th>
-                  <th>% acima do menor</th>
+                  <th>% acima da melhor</th>
                   <th>Valor a mais</th>
                   <th>Situação</th>
                 </tr>
@@ -2507,22 +3057,26 @@
           .filter((item) => selectedItems.includes(item.id))
           .map((item) => {
             const pricesBySupplierName = {};
+            const packageQuantitiesBySupplierName = {};
             state.suppliers.forEach((supplier) => {
               if (selectedSupplierSet.has(supplier.id)) {
                 pricesBySupplierName[supplier.name] = item.prices[supplier.id] || "";
+                packageQuantitiesBySupplierName[supplier.name] = getPackageQuantityValue(item, supplier.id);
               }
             });
 
             return {
               id: item.id,
               name: item.name,
-              pricesBySupplierName
+              pricesBySupplierName,
+              packageQuantitiesBySupplierName
             };
           });
 
         const payload = {
           type: EXPORT_FILE_TYPE,
-          version: 1,
+          version: 4,
+          useQuantities: isQuantityModeEnabled(),
           exportedAt: new Date().toISOString(),
           suppliers,
           items
@@ -2592,10 +3146,11 @@
 
         const items = uniqueByName(payload.items.map((item) => ({
           name: normalizeItemName(item.name || ""),
-          pricesBySupplierName: normalizeImportedPrices(item.pricesBySupplierName)
+          pricesBySupplierName: normalizeImportedPrices(item.pricesBySupplierName),
+          packageQuantitiesBySupplierName: normalizeImportedPackageQuantities(item.packageQuantitiesBySupplierName)
         })).filter((item) => item.name));
 
-        return { suppliers, items };
+        return { suppliers, items, useQuantities: Boolean(payload.useQuantities) };
       }
 
       function normalizeImportedPrices(pricesBySupplierName) {
@@ -2612,6 +3167,22 @@
         });
 
         return prices;
+      }
+
+      function normalizeImportedPackageQuantities(packageQuantitiesBySupplierName) {
+        const packageQuantities = {};
+        if (!packageQuantitiesBySupplierName || typeof packageQuantitiesBySupplierName !== "object") {
+          return packageQuantities;
+        }
+
+        Object.entries(packageQuantitiesBySupplierName).forEach(([supplierName, quantity]) => {
+          const cleanName = normalizeSupplierName(supplierName);
+          if (cleanName) {
+            packageQuantities[cleanName] = normalizePackageQuantityValue(quantity);
+          }
+        });
+
+        return packageQuantities;
       }
 
       function importData(mode) {
@@ -2646,14 +3217,19 @@
         const items = importData.items.map((item) => ({
           id: createId("i"),
           name: item.name,
+          packageQuantities: packageQuantitiesFromImportedItem(item, supplierIdByName),
           prices: pricesFromImportedItem(item, supplierIdByName)
         }));
 
-        state = { suppliers, items };
+        state = { useQuantities: importData.useQuantities, suppliers, items };
         render();
       }
 
       function mergeCurrentData(importData) {
+        if (importData.useQuantities) {
+          state.useQuantities = true;
+        }
+
         const supplierIdByName = new Map(state.suppliers.map((supplier) => [nameKey(supplier.name), supplier.id]));
 
         importData.suppliers.forEach((supplier) => {
@@ -2664,6 +3240,7 @@
             supplierIdByName.set(key, newSupplier.id);
             state.items.forEach((item) => {
               item.prices[newSupplier.id] = "";
+              setPackageQuantityValue(item, newSupplier.id, "1");
             });
           }
         });
@@ -2678,6 +3255,7 @@
             targetItem = {
               id: createId("i"),
               name: importedItem.name,
+              packageQuantities: Object.fromEntries(state.suppliers.map((supplier) => [supplier.id, "1"])),
               prices: Object.fromEntries(state.suppliers.map((supplier) => [supplier.id, ""]))
             };
             state.items.push(targetItem);
@@ -2688,6 +3266,13 @@
             const supplierId = supplierIdByName.get(nameKey(supplierName));
             if (supplierId && !targetItem.prices[supplierId]) {
               targetItem.prices[supplierId] = price;
+            }
+          });
+
+          Object.entries(importedItem.packageQuantitiesBySupplierName).forEach(([supplierName, quantity]) => {
+            const supplierId = supplierIdByName.get(nameKey(supplierName));
+            if (supplierId) {
+              setPackageQuantityValue(targetItem, supplierId, quantity);
             }
           });
         });
@@ -2702,6 +3287,15 @@
           prices[supplierId] = priceEntry ? priceEntry[1] : "";
         });
         return prices;
+      }
+
+      function packageQuantitiesFromImportedItem(item, supplierIdByName) {
+        const packageQuantities = {};
+        supplierIdByName.forEach((supplierId, key) => {
+          const quantityEntry = Object.entries(item.packageQuantitiesBySupplierName).find(([supplierName]) => nameKey(supplierName) === key);
+          packageQuantities[supplierId] = quantityEntry ? quantityEntry[1] : "1";
+        });
+        return packageQuantities;
       }
 
       function uniqueByName(entries) {
@@ -2733,9 +3327,53 @@
         return Number.isFinite(price) ? price : Number.NaN;
       }
 
+      function parseQuantity(value) {
+        const normalized = String(value ?? "")
+          .replace(/[^\d,.-]/g, "")
+          .replace(/\./g, "")
+          .replace(",", ".");
+        const quantity = Number.parseFloat(normalized);
+        return Number.isFinite(quantity) && quantity > 0 ? quantity : 1;
+      }
+
+      function parsePackageQuantity(value) {
+        const quantity = parseQuantity(value);
+        return quantity > 0 ? quantity : 1;
+      }
+
       function formatEditablePrice(value) {
         const price = parsePrice(value);
         return Number.isFinite(price) ? price.toFixed(2).replace(".", ",") : "";
+      }
+
+      function formatEditableQuantity(value) {
+        const quantity = parseQuantity(value);
+        return quantity.toLocaleString("pt-BR", {
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 3
+        });
+      }
+
+      function formatComparablePrice(value) {
+        if (!Number.isFinite(value)) {
+          return "-";
+        }
+
+        return isQuantityModeEnabled()
+          ? `${formatCurrency(value)}/un`
+          : formatCurrency(value);
+      }
+
+      function formatQuoteComparison(quote) {
+        if (!Number.isFinite(quote.total)) {
+          return "-";
+        }
+
+        if (!isQuantityModeEnabled()) {
+          return formatCurrency(quote.total);
+        }
+
+        return `${formatCurrency(quote.total)}/un (${formatCurrency(quote.packagePrice)}/${formatEditableQuantity(quote.packageQuantity)})`;
       }
 
       function formatCurrency(value) {
